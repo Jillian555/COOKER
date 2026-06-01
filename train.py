@@ -244,7 +244,6 @@ if __name__ == '__main__':
             AP_matrices.append(AP_test)
             AF_matrices.append(AF_test)
     print('-' * 50)
-    print(args.name)
     print(args.method)
     print(args.ILmode)
     print(f"test AP: {np.mean(AP_matrices)}~{np.std(AP_matrices)}")
