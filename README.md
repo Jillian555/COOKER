@@ -17,7 +17,7 @@ DGL==0.6.1
 
 Unzip datas in the ROOT directory :
 ```
-unzip datas.zip
+tar -zxvf datas.tar.gz
 ```
 
 To train and evaluate our method, run the following command in the ROOT directory :
