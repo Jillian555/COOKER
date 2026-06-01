@@ -3,7 +3,7 @@ This is the official repository for the paper [Collaborative Knowledge Extractio
 ![Framework](framework.png)
 
 
-### Environment
+# Get Started
 
 ```
 python==3.8.0
@@ -13,7 +13,7 @@ DGL==0.6.1
 ```
 
 
-### Quick Start
+# Usage
 
 Unzip datas in the ROOT directory :
 ```
