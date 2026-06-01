@@ -295,8 +295,8 @@ class NET(torch.nn.Module):
                 self.mean_as.append(class_mean)
                 self.cov_as.append(class_cov)
                 self.lab_as.append(class_labels)
-                self.args.domain_sim[t][0] = self.args.ours_args['w_ratio1']
-                self.args.domain_sim[t][1] = self.args.ours_args['w_ratio2']
+                self.args.w_a_store[t][0] = self.args.ours_args['w_ratio1']
+                self.args.w_a_store[t][1] = self.args.ours_args['w_ratio2']
 
     def get_importance(self, model):
         importance_scores = []
@@ -327,8 +327,7 @@ class NET(torch.nn.Module):
             list(self.args.agnostic_expert.parameters()) + list(self.current_expert.parameters()) + [self.centers],
             lr=args.lr, weight_decay=args.weight_decay)
         self.expert_training(args, self.current_expert, old_agnostic_expert, self.centers, self.opt, g, features,
-                             labels,
-                             train_ids, epochs, t)
+                             labels, train_ids, epochs, t)
         for param in self.current_expert.parameters():
             param.requires_grad = False
         self.current_expert.eval()
