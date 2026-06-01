@@ -4,6 +4,7 @@ from training.utils import set_seed, remove_illegal_characters, str2dict, compos
 from distutils.util import strtobool
 from pipeline import *
 import sys
+import dgl
 
 dir_home = os.getcwd()
 sys.path.append(os.path.join(dir_home, '.local/lib/python3.7/site-packages'))  # for hpc usage
