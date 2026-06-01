@@ -136,10 +136,10 @@ class NET(torch.nn.Module):
         centers_as_expert_index = self.centers_as[expert_index]
         output = F.linear(F.normalize(x_expert_index, p=2, dim=-1), F.normalize(centers_as_expert_index, p=2, dim=-1))
         torch.cuda.empty_cache()
-        offset1 = 0
+        offset = 0
         for d in range(expert_index):
-            offset1 += args.n_cls_ds[d]
-        labels = labels - offset1
+            offset += args.n_cls_ds[d]
+        labels = labels - offset
         return output, labels
 
     def sim(self, z1, z2):
