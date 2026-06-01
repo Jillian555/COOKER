@@ -118,7 +118,7 @@ class NET(torch.nn.Module):
             opt.step()
 
     @torch.no_grad()
-    def forward(self, g, features, test_ids, task_max):
+    def forward(self, args, g, features, labels, test_ids, task_max):
         g_ = addedges(g)
         testprototypes = torch.mean(self.GNN_proj(g_, features)[test_ids], dim=0)
         distances = []
@@ -136,7 +136,11 @@ class NET(torch.nn.Module):
         centers_as_expert_index = self.centers_as[expert_index]
         output = F.linear(F.normalize(x_expert_index, p=2, dim=-1), F.normalize(centers_as_expert_index, p=2, dim=-1))
         torch.cuda.empty_cache()
-        return output
+        offset1 = 0
+        for d in range(expert_index):
+            offset1 += args.n_cls_ds[d]
+        labels = labels - offset1
+        return output, labels
 
     def sim(self, z1, z2):
         z1 = F.normalize(z1, p=2, dim=1)
