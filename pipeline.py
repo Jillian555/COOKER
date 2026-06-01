@@ -76,7 +76,7 @@ def pipeline_domain_IL_no_inter_edge(args, valid=False):
     prev_model = None
     old_agnostic_expert = None
     n_cls_so_far = 0
-    args.domain_sim = torch.zeros([args.n_tasks, 2])
+    args.w_a_store = torch.zeros([args.n_tasks, 2])
 
     for task, task_cls in enumerate(args.task_seq):
         name, ite = args.current_model_save_path
