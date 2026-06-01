@@ -98,12 +98,8 @@ def evaluate(args, model, g, features, labels, mask, label_offset1, label_offset
 def evaluate_ours(args, model, g, features, labels, mask, label_offset1, label_offset2, cls_balance=True, ids_per_cls=None, task_max=0):
     model.eval()
     with torch.no_grad():
-        offset1 = 0
-        for d in range(t):
-            offset1 += args.n_cls_ds[d]
-        output = model.forward(g, features, mask, task_max)
+        output, labels = model.forward(g, features, mask, task_max)
         logits = output
-        labels = labels - offset1
         if cls_balance:
             return accuracy(logits, labels, cls_balance=cls_balance, ids_per_cls=ids_per_cls)
         else:
