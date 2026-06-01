@@ -121,7 +121,7 @@ class GCN_LoRA(nn.Module):
             h3, e3 = self.args.agnostic_expert.gat_layers[idx](g, h)
             w_a = self.args.ours_args['w_ratio1']
             if test:
-                w_a = self.args.domain_sim[t][0]
+                w_a = self.args.w_a_store[t][0]
             h = h1 + (1 - w_a) * h2 + w_a * h3
             h_spe1 = h2
             h_agn1 = h3
@@ -134,7 +134,7 @@ class GCN_LoRA(nn.Module):
         h3, e3 = self.args.agnostic_expert.gat_layers[-1](g, h)
         w_a = self.args.ours_args['w_ratio2']
         if test:
-            w_a = self.args.domain_sim[t][1]
+            w_a = self.args.w_a_store[t][1]
         h = h1 + (1 - w_a) * h2 + w_a * h3
         h_spe2 = h2
         h_agn2 = h3
