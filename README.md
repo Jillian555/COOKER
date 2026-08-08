@@ -1,5 +1,5 @@
 # Collaborative Knowledge Extraction and Integration for Graph Domain Incremental Learning (COOKER)
-This is the official repository for the paper [Collaborative Knowledge Extraction and Integration for Graph Domain Incremental Learning] (KDD 2026).
+This is the official repository for the paper [Collaborative Knowledge Extraction and Integration for Graph Domain Incremental Learning](https://dl.acm.org/doi/10.1145/3770855.3817613) (KDD 2026).
 ![Framework](framework.png)
 
 
